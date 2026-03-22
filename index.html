@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жандуу жана Жансыздар - 20 Слайд</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            padding: 2rem;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            max-width: 1000px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+        }
+
+        .btn-nav {
+            background: #4ade80;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            gap: 1rem;
+            z-index: 50;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .instruction-hint {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-top: 1.5rem;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        #game1-word {
+            transition: transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="1 класс.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-control" onclick="toggleMusic()" id="musicBtn">🎵</div>
+
+    <!-- Слайдтар -->
+    
+    <!-- 1 -->
+    <div class="slide active" id="slide1">
+        <div class="card bg-yellow-50 border-4 border-yellow-300">
+            <span class="slide-number">1/20</span>
+            <h1 class="text-5xl font-bold text-green-600 mb-4">Кереметтүү дүйнө</h1>
+            <h2 class="text-3xl text-blue-500 mb-6">Жандуу жана Жансыздар</h2>
+            <div class="flex justify-center gap-6 text-7xl mb-6">🌞 🦊 🌳 🏔️</div>
+            <p class="text-lg text-gray-500 mb-8">1-класс. Табият таануу сабагы</p>
+            <button class="btn-nav text-xl" onclick="goToSlide(2)">Баштайлы! 🚀</button>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="slide" id="slide2">
+        <div class="card">
+            <span class="slide-number">2/20</span>
+            <h2 class="text-3xl font-bold text-blue-600 mb-6">Бизди курчаган дүйнө</h2>
+            <p class="text-xl mb-8">Балдар, айланаңарга карагылачы. Эмнелерди көрүп турасыңар?</p>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="p-4 bg-sky-100 rounded-xl">🏫 Мектеп</div>
+                <div class="p-4 bg-green-100 rounded-xl">🌻 Гүлдөр</div>
+                <div class="p-4 bg-orange-100 rounded-xl">🐱 Мышык</div>
+                <div class="p-4 bg-yellow-100 rounded-xl">📖 Китеп</div>
+                <div class="p-4 bg-red-100 rounded-xl">🍎 Алма</div>
+                <div class="p-4 bg-purple-100 rounded-xl">☁️ Булут</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="slide" id="slide3">
+        <div class="card bg-green-50">
+            <span class="slide-number">3/20</span>
+            <h2 class="text-3xl font-bold text-green-700 mb-6">Жандуулар деген кимдер?</h2>
+            <div class="icon-box text-8xl">🐣</div>
+            <p class="text-2xl font-bold mb-4">Алар: Өсөт, дем алат жана тамактанат!</p>
+            <div class="flex justify-center gap-10 mt-6">
+                <div class="text-center">🌳<br>Дарактар</div>
+                <div class="text-center">🦅<br>Канаттуулар</div>
+                <div class="text-center">🧒<br>Адамдар</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="slide" id="slide4">
+        <div class="card bg-gray-50">
+            <span class="slide-number">4/20</span>
+            <h2 class="text-3xl font-bold text-gray-700 mb-6">Жансыздар деген эмне?</h2>
+            <div class="icon-box text-8xl">🧱</div>
+            <p class="text-2xl font-bold mb-4">Алар: Өспөйт, дем албайт, тамак жебейт.</p>
+            <div class="flex justify-center gap-10 mt-6">
+                <div class="text-center">🏠<br>Үй</div>
+                <div class="text-center">🚗<br>Машина</div>
+                <div class="text-center">🚲<br>Велосипед</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="slide" id="slide5">
+        <div class="card">
+            <span class="slide-number">5/20</span>
+            <h2 class="text-3xl font-bold mb-6 text-pink-600">Жандуулар кантип өсөт?</h2>
+            <div class="flex justify-around items-end h-40">
+                <div class="flex flex-col items-center"><span class="text-2xl">🌱</span><div class="w-8 h-8 bg-green-300"></div></div>
+                <div class="flex flex-col items-center"><span class="text-4xl">🌿</span><div class="w-8 h-16 bg-green-400"></div></div>
+                <div class="flex flex-col items-center"><span class="text-6xl">🌳</span><div class="w-8 h-32 bg-green-600"></div></div>
+            </div>
+            <p class="mt-8 text-xl">Кичинекей уруктан чоң дарак болот!</p>
+        </div>
+    </div>
+
+    <!-- 6 (Физминутка 1 - ӨТӨ ЖАЙ иштөө режими) -->
+    <div class="slide" id="slide6">
+        <div class="card bg-blue-600 text-white shadow-2xl">
+            <span class="slide-number">6/20</span>
+            <h2 class="text-4xl font-bold mb-6">Физминутка: "Ойлон, анан аткар!"</h2>
+            <p class="text-2xl mb-4 text-blue-100 italic">Шашпайбыз, мугалимди угабыз...</p>
+            <div class="flex justify-center gap-16 mb-8 text-3xl font-bold">
+                <div class="text-center p-4 bg-blue-700 rounded-2xl shadow-inner">👏<br>Жандуу</div>
+                <div class="text-center p-4 bg-blue-700 rounded-2xl shadow-inner">🧘<br>Жансыз</div>
+            </div>
+            <div id="game1-word" class="text-8xl font-black min-h-[160px] flex items-center justify-center tracking-wide">Даярсыңбы?</div>
+            <div id="game1-hint" class="instruction-hint opacity-0 transition-opacity duration-700 border-2 border-dashed border-white">...</div>
+            <button id="start-btn-1" class="mt-8 bg-yellow-400 text-blue-900 px-12 py-4 rounded-full font-black text-3xl shadow-2xl hover:bg-yellow-300 transition-colors" onclick="startGame1()">Оюнду баштоо 🎬</button>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="slide" id="slide7">
+        <div class="card">
+            <span class="slide-number">7/20</span>
+            <h2 class="text-3xl font-bold text-blue-600 mb-6">Дем алуу</h2>
+            <p class="text-xl mb-6">Бардык жандуулар аба менен дем алышат.</p>
+            <div class="flex justify-center gap-8">
+                <div class="p-6 bg-blue-50 rounded-full text-5xl">🌬️</div>
+                <div class="p-6 bg-blue-50 rounded-full text-5xl">🧒</div>
+            </div>
+            <p class="mt-6 italic">Келгиле, чогуу терең дем алалы!</p>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="slide" id="slide8">
+        <div class="card border-4 border-green-400">
+            <span class="slide-number">8/20</span>
+            <h2 class="text-3xl font-bold text-green-700 mb-6">Тамактануу</h2>
+            <p class="text-xl mb-6">Жандуулар жашоо үчүн энергия алышы керек.</p>
+            <div class="grid grid-cols-2 gap-4 text-4xl">
+                <div class="bg-orange-50 p-4 rounded-xl">🐰 🥕</div>
+                <div class="bg-orange-50 p-4 rounded-xl">🐮 🌿</div>
+                <div class="bg-orange-50 p-4 rounded-xl">🐻 🍯</div>
+                <div class="bg-orange-50 p-4 rounded-xl">🐝 🌸</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="slide" id="slide9">
+        <div class="card">
+            <span class="slide-number">9/20</span>
+            <h2 class="text-3xl font-bold text-red-500 mb-6">Жансыздарга тамак керекпи?</h2>
+            <div class="text-9xl mb-4">🧱 ❌ 🥯</div>
+            <p class="text-2xl">Таш же парта тамак жебейт, анткени алар жансыз!</p>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="slide" id="slide10">
+        <div class="card bg-yellow-50">
+            <span class="slide-number">10/20</span>
+            <h2 class="text-3xl font-bold text-yellow-700 mb-6">Күндүн мааниси</h2>
+            <div class="text-8xl mb-4">☀️</div>
+            <p class="text-xl italic">Күн - бардык жандууларга жылуулук жана жарык берет.</p>
+        </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="slide" id="slide11">
+        <div class="card">
+            <span class="slide-number">11/20</span>
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Суу - өмүр булагы</h2>
+            <p class="text-xl mb-6">Суусуз бир дагы жандуу нерсе жашай албайт.</p>
+            <div class="flex justify-center gap-10">
+                <div class="text-center text-5xl">💧<br><span class="text-sm">Суу</span></div>
+                <div class="text-center text-5xl">🐘<br><span class="text-sm">Жаныбар</span></div>
+                <div class="text-center text-5xl">🌻<br><span class="text-sm">Өсүмдүк</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12 (Физминутка 2) -->
+    <div class="slide" id="slide12">
+        <div class="card bg-yellow-400 text-gray-800 border-8 border-white">
+            <span class="slide-number">12/20</span>
+            <h2 class="text-4xl font-bold mb-6">Жаңы Физминутка: "Күн жана Жамгыр"</h2>
+            <div class="text-2xl space-y-4">
+                <p>☀️ "Күн!" десе - колдорду өйдө көтөрүп, жылмаябыз!</p>
+                <p>🌧️ "Жамгыр!" десе - колдор менен партаны акырын тыкылдатабыз!</p>
+                <p>⚡ "Күркүрөдү!" десе - "бум!" деп кол чабабыз!</p>
+            </div>
+            <div class="mt-8 text-5xl">🕺💃</div>
+        </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="slide" id="slide13">
+        <div class="card">
+            <span class="slide-number">13/20</span>
+            <h2 class="text-3xl font-bold text-green-600 mb-6">Көбөйүү</h2>
+            <p class="text-xl mb-8">Жандуулардын өзүнө окшогон балдары болот.</p>
+            <div class="flex justify-center gap-10 text-6xl">
+                <div>🐕🐶</div>
+                <div>🐈🐱</div>
+                <div>🐔🐤</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="slide" id="slide14">
+        <div class="card">
+            <span class="slide-number">14/20</span>
+            <h2 class="text-3xl font-bold text-orange-600 mb-6">Логикалык суроо</h2>
+            <p class="text-2xl mb-6">Машина жүрөт, демек ал жандуубу? 🤔</p>
+            <div class="p-6 bg-red-100 rounded-2xl text-xl">
+                <b>Жок!</b> Машина дем албайт жана өспөйт. Аны адам башкарат. Демек ал - <b>жансыз</b>.
+            </div>
+        </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="slide" id="slide15">
+        <div class="card">
+            <span class="slide-number">15/20</span>
+            <h2 class="text-3xl font-bold text-blue-600 mb-6">Ким кайда жашайт?</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 border-2 rounded-xl">🐟 Суу астында</div>
+                <div class="p-4 border-2 rounded-xl">🦅 Бийик тоодо</div>
+                <div class="p-4 border-2 rounded-xl">🦊 Токойдо</div>
+                <div class="p-4 border-2 rounded-xl">🏠 Үйдө</div>
+            </div>
+            <p class="mt-4 italic">Ар бир жандуунун өз үйү бар!</p>
+        </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="slide" id="slide16">
+        <div class="card bg-green-100">
+            <span class="slide-number">16/20</span>
+            <h2 class="text-3xl font-bold text-green-800 mb-6">Жаратылышты сүйүү</h2>
+            <p class="text-xl mb-6">Биз жандуу жаратылыштын бир бөлүгүбүз!</p>
+            <div class="text-7xl mb-6">🌍❤️🧒</div>
+            <p class="text-lg">Жаратылышка аяр мамиле жасоо - бул биздин милдетибиз.</p>
+        </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="slide" id="slide17">
+        <div class="card">
+            <span class="slide-number">17/20</span>
+            <h2 class="text-3xl font-bold mb-8">Эмнелерди үйрөндүк? (Жыйынтыктоо)</h2>
+            <ul class="text-left text-xl space-y-4 max-w-md mx-auto">
+                <li>🌟 Жандууларды жансыздан айырмалоону.</li>
+                <li>🌟 Өсүү жана дем алуунун маанилүүлүгүн.</li>
+                <li>🌟 Суу жана Күн эмне үчүн керек экенин.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="slide" id="slide18">
+        <div class="card">
+            <span class="slide-number">18/20</span>
+            <h2 class="text-3xl font-bold mb-6">Оюн: "Сүрөттү тап"</h2>
+            <p class="text-xl mb-6">Бул жерде кайсынысы ЖАНСЫЗ?</p>
+            <div class="flex justify-center gap-6">
+                <button class="p-6 bg-slate-100 rounded-xl text-5xl" onclick="alert('Бул жандуу!')">🦢</button>
+                <button class="p-6 bg-slate-100 rounded-xl text-5xl" onclick="alert('Туура! Бул жансыз!')">🎒</button>
+                <button class="p-6 bg-slate-100 rounded-xl text-5xl" onclick="alert('Бул жандуу!')">🌻</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="slide" id="slide19">
+        <div class="card">
+            <span class="slide-number">19/20</span>
+            <h2 class="text-3xl font-bold mb-8 text-yellow-600">Өзүңдү баалоо</h2>
+            <div class="flex justify-around">
+                <div onclick="selectEmotion('Мыкты!')" class="cursor-pointer">🤩<br>Мыкты</div>
+                <div onclick="selectEmotion('Жакшы')" class="cursor-pointer">😊<br>Жакшы</div>
+                <div onclick="selectEmotion('Дагы аракет кылам')" class="cursor-pointer">🤔<br>Ойлоном</div>
+            </div>
+            <div id="eval-res" class="mt-8 text-2xl font-bold text-green-600"></div>
+        </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="slide" id="slide20">
+        <div class="card bg-gradient-to-br from-green-400 to-blue-500 text-white">
+            <span class="slide-number">20/20</span>
+            <h1 class="text-5xl font-bold mb-6">Азаматсыңар!</h1>
+            <div class="text-9xl mb-6">🌟</div>
+            <p class="text-2xl">Бүгүнкү сабак аяктады.</p>
+            <p class="text-xl mt-4">Кийинки сабакта көрүшкөнчө!</p>
+            <button class="btn-nav mt-8 bg-white text-green-600" onclick="goToSlide(1)">Кайра башынан</button>
+        </div>
+    </div>
+
+    <!-- Башкаруу баскычтары -->
+    <div class="controls">
+        <button class="btn-nav bg-gray-500" id="prevBtn" onclick="prevSlide()">⬅️ Артка</button>
+        <button class="btn-nav" id="nextBtn" onclick="nextSlide()">Андан ары ➡️</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        const music = document.getElementById('bgMusic');
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                music.pause();
+                document.getElementById('musicBtn').innerText = '🔇';
+            } else {
+                music.play().catch(e => console.log("Музыканы баштоо үчүн бир жолу басыңыз"));
+                document.getElementById('musicBtn').innerText = '🎵';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        document.body.addEventListener('click', () => {
+            if (!isMusicPlaying) {
+                music.play();
+                isMusicPlaying = true;
+                document.getElementById('musicBtn').innerText = '🎵';
+            }
+        }, { once: true });
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + currentSlide).classList.add('active');
+            
+            document.getElementById('prevBtn').style.visibility = currentSlide === 1 ? 'hidden' : 'visible';
+            document.getElementById('nextBtn').style.visibility = currentSlide === totalSlides ? 'hidden' : 'visible';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        // Эми бул физминутка АЯБАЙ ЖАЙ иштейт (ар бир кадамга 4-5 секунд)
+        function startGame1() {
+            const items = [
+                { word: "Көпөлөк! 🦋", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Телефон! 📱", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Тулпар! 🐎", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Топ! ⚽", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Кичинекей бала! 👶", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Чатыр! 🏠", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Кызыл гүл! 🌹", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Таш! 🪨", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Балык! 🐟", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Куржун! 🎒", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Алма багы! 🌳", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Машина! 🚗", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Аары! 🐝", type: "live", hint: "Жандуу - Кол чап! 👏" },
+                { word: "Китеп! 📖", type: "dead", hint: "Жансыз - Жай отур. 🧘" },
+                { word: "Мышык! 🐈", type: "live", hint: "Жандуу - Кол чап! 👏" }
+            ];
+            
+            let i = 0;
+            const display = document.getElementById('game1-word');
+            const hintDisplay = document.getElementById('game1-hint');
+            const startBtn = document.getElementById('start-btn-1');
+            
+            startBtn.style.display = 'none';
+            
+            function showNextItem() {
+                if (i < items.length) {
+                    // 1. Сөздү чыгаруу
+                    display.innerText = items[i].word;
+                    display.style.transform = "scale(1.3)";
+                    display.classList.add('text-yellow-300');
+                    
+                    // 2. Ишараны 1.5 секунддан кийин чыгаруу (балдарга ойлонууга убакыт)
+                    setTimeout(() => {
+                        hintDisplay.innerText = items[i].hint;
+                        hintDisplay.style.opacity = "1";
+                    }, 1500);
+
+                    // 3. Кийинки сөзгө чейинки узак күтүү (жалпысынан 4.5 секунд экранда турат)
+                    setTimeout(() => {
+                        display.style.transform = "scale(1)";
+                        display.classList.remove('text-yellow-300');
+                        hintDisplay.style.opacity = "0";
+                        i++;
+                        
+                        // Сөздөрдүн ортосундагы 1.5 секунддук тынчтык
+                        setTimeout(showNextItem, 1500); 
+                    }, 4500); 
+                } else {
+                    display.innerText = "Укмуш! 🌟";
+                    display.classList.add('text-green-300');
+                    hintDisplay.innerText = "Сиз баарын туура таптыңыз!";
+                    hintDisplay.style.opacity = "1";
+                    startBtn.innerText = "Кайра баштоо 🔄";
+                    startBtn.style.display = 'inline-block';
+                }
+            }
+            
+            showNextItem();
+        }
+
+        function selectEmotion(text) {
+            document.getElementById('eval-res').innerText = text;
+        }
+
+        updateSlide();
+    </script>
+</body>
+</html>
